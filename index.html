@@ -32,7 +32,7 @@
   /* NAV */
   nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; }
   .logos { display: flex; align-items: center; gap: 14px; }
-  .aveyo-logo { height: 26px; width: auto; filter: brightness(0) invert(1); display: block; }
+  .aveyo-logo { height: 40px; width: auto; display: block; }
   .aveyo-fallback { font-weight: 900; letter-spacing: .2em; font-size: 18px; }
   .divider { width: 1px; height: 22px; background: var(--line); }
   .brand { font-weight: 800; letter-spacing: .14em; text-transform: uppercase; font-size: 14px; }
@@ -51,6 +51,8 @@
     animation: glow 8s ease-in-out infinite alternate;
   }
   @keyframes glow { from { transform: scale(1); opacity: .28; } to { transform: scale(1.08); opacity: .42; } }
+  .hero-logo { display: block; height: 96px; width: auto; margin-bottom: 28px; }
+  @media (max-width: 820px) { .hero-logo { height: 72px; } }
   .eyebrow {
     display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
     color: var(--sun); border: 1px solid rgba(255,255,255,.35); padding: 6px 12px; border-radius: 999px; margin-bottom: 20px;
@@ -143,7 +145,7 @@
   <div class="wrap">
     <nav>
       <div class="logos">
-        <img class="aveyo-logo" src="https://www.aveyo.com/aveyo-logo.svg" alt="Aveyo" onerror="this.outerHTML='<span class=&quot;aveyo-fallback&quot;>AVEYO</span>'">
+        <img class="aveyo-logo" src="aveyo-logo.png" alt="Aveyo">
         <div class="divider"></div>
         <div class="brand">Closers <span>Weekly</span></div>
       </div>
@@ -154,6 +156,7 @@
   <header class="hero">
     <div class="sun"></div>
     <div class="wrap">
+      <img src="aveyo-logo.png" alt="Aveyo" class="hero-logo">
       <div class="eyebrow">☀ Now Hiring · Illinois</div>
       <h1>Sell Solar.<br>Build A <em>Real Career</em>.</h1>
       <p class="lead">Join the Solar Cowboys team at Aveyo and sell residential solar door to door across Illinois. You get real training, a product homeowners want, and a company built for high performance.</p>
