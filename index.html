@@ -139,6 +139,10 @@
     .row { grid-template-columns: 1fr; }
   }
 </style>
+<script>
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+</script>
 </head>
 <body>
 
@@ -221,7 +225,7 @@
       </div>
     </section>
 
-    <section id="apply">
+    <section id="apply-form-section">
       <div class="apply">
         <div>
           <h2>Ready? Let's Talk.</h2>
@@ -291,7 +295,7 @@
   document.querySelectorAll('a[href="#apply"]').forEach(a => {
     a.addEventListener('click', e => {
       e.preventDefault();
-      document.getElementById('apply').scrollIntoView({ behavior: 'smooth' });
+      document.getElementById('apply-form-section').scrollIntoView({ behavior: 'smooth' });
     });
   });
 
