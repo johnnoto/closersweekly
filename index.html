@@ -281,6 +281,20 @@
   </footer>
 
 <script>
+  // Always open at the top: no restored scroll position, no #apply jump
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  window.scrollTo(0, 0);
+  window.addEventListener('load', () => window.scrollTo(0, 0));
+
+  // Apply buttons scroll smoothly without adding #apply to the URL
+  document.querySelectorAll('a[href="#apply"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      document.getElementById('apply').scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
   const form = document.getElementById('apply-form');
   const btn = document.getElementById('submit-btn');
   const statusEl = document.getElementById('status');
