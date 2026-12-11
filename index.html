@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Closers Weekly — Apply</title>
+<meta name="description" content="Apply to join the team. Share your contact info and resume.">
+<style>
+  :root {
+    --bg: #0f1115;
+    --card: #181b22;
+    --line: #2a2f3a;
+    --text: #f2f3f5;
+    --muted: #9aa1ad;
+    --accent: #f5b301;
+    --accent-ink: #111;
+    --error: #ff6b6b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 48px 16px;
+  }
+  .card {
+    width: 100%;
+    max-width: 560px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 32px 28px;
+  }
+  .eyebrow {
+    font-size: 12px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 700;
+    margin: 0 0 8px;
+  }
+  h1 { margin: 0 0 8px; font-size: 28px; line-height: 1.2; }
+  .sub { margin: 0 0 28px; color: var(--muted); line-height: 1.5; }
+  label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    margin: 0 0 6px;
+  }
+  .field { margin-bottom: 20px; }
+  input, textarea {
+    width: 100%;
+    padding: 12px 14px;
+    font: inherit;
+    font-size: 16px;
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    outline: none;
+  }
+  input:focus, textarea:focus { border-color: var(--accent); }
+  textarea { min-height: 260px; resize: vertical; line-height: 1.5; }
+  .hint { font-size: 13px; color: var(--muted); margin-top: 6px; }
+  .honey { position: absolute; left: -9999px; }
+  button {
+    width: 100%;
+    padding: 14px;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--accent-ink);
+    background: var(--accent);
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  button:disabled { opacity: .6; cursor: wait; }
+  .status { margin-top: 16px; font-size: 15px; line-height: 1.5; }
+  .status.error { color: var(--error); }
+  .done { text-align: center; padding: 24px 0 8px; }
+  .done h2 { margin: 0 0 8px; }
+  .done p { color: var(--muted); margin: 0; }
+</style>
+</head>
+<body>
+  <main class="card">
+    <p class="eyebrow">Closers Weekly</p>
+    <h1>Join The Team</h1>
+    <p class="sub">Drop your info and paste your resume below. We'll reach out if it's a fit.</p>
+
+    <form id="apply-form" action="https://formsubmit.co/John.logan@myaveyo.com" method="POST">
+      <input type="hidden" name="_subject" value="New Closers Weekly Applicant">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off">
+
+      <div class="field">
+        <label for="name">Full Name</label>
+        <input id="name" name="Name" type="text" autocomplete="name" required>
+      </div>
+
+      <div class="field">
+        <label for="phone">Phone</label>
+        <input id="phone" name="Phone" type="tel" autocomplete="tel" inputmode="tel" required>
+      </div>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" required>
+        <div class="hint">Replies to the email will go straight to this address.</div>
+      </div>
+
+      <div class="field">
+        <label for="resume">Resume</label>
+        <textarea id="resume" name="Resume" placeholder="Copy and paste your resume here..." required></textarea>
+      </div>
+
+      <button type="submit" id="submit-btn">Submit</button>
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+    </form>
+
+    <div id="done" class="done" hidden>
+      <h2>Thanks — You're In.</h2>
+      <p>Your info was sent. Expect a call or text soon.</p>
+    </div>
+  </main>
+
+<script>
+  const form = document.getElementById('apply-form');
+  const btn = document.getElementById('submit-btn');
+  const statusEl = document.getElementById('status');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (form._honey.value) return; // bot trap
+
+    btn.disabled = true;
+    btn.textContent = 'Sending...';
+    statusEl.textContent = '';
+    statusEl.className = 'status';
+
+    const data = Object.fromEntries(new FormData(form).entries());
+
+    try {
+      const res = await fetch('https://formsubmit.co/ajax/John.logan@myaveyo.com', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok || String(json.success) === 'false') throw new Error(json.message || 'Send failed');
+      form.hidden = true;
+      document.getElementById('done').hidden = false;
+    } catch (err) {
+      statusEl.textContent = 'Something went wrong sending your info. Please try again, or email John.logan@myaveyo.com directly.';
+      statusEl.className = 'status error';
+      btn.disabled = false;
+      btn.textContent = 'Submit';
+    }
+  });
+</script>
+</body>
+</html>
