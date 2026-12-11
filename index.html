@@ -98,7 +98,7 @@
     <h1>Join The Team</h1>
     <p class="sub">Drop your info and paste your resume below. We'll reach out if it's a fit.</p>
 
-    <form id="apply-form" action="https://formsubmit.co/John.logan@myaveyo.com" method="POST">
+    <form id="apply-form" action="https://formsubmit.co/John.noto.logan@gmail.com" method="POST">
       <input type="hidden" name="_subject" value="New Closers Weekly Applicant">
       <input type="hidden" name="_template" value="table">
       <input type="hidden" name="_captcha" value="false">
@@ -152,7 +152,7 @@
     const data = Object.fromEntries(new FormData(form).entries());
 
     try {
-      const res = await fetch('https://formsubmit.co/ajax/John.logan@myaveyo.com', {
+      const res = await fetch('https://formsubmit.co/ajax/John.noto.logan@gmail.com', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify(data)
@@ -162,7 +162,7 @@
       form.hidden = true;
       document.getElementById('done').hidden = false;
     } catch (err) {
-      statusEl.textContent = 'Something went wrong sending your info. Please try again, or email John.logan@myaveyo.com directly.';
+      statusEl.textContent = 'Something went wrong sending your info. Please try again, or email John.noto.logan@gmail.com directly.';
       statusEl.className = 'status error';
       btn.disabled = false;
       btn.textContent = 'Submit';
