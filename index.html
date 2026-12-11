@@ -3,18 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Closers Weekly — Sell Solar With Aveyo</title>
+<title>Closers Weekly × Aveyo — Now Hiring</title>
 <meta name="description" content="Join John Logan's team selling residential solar with Aveyo in Illinois. Drop your info and resume.">
 <style>
   :root {
-    --bg: #0b0d12;
-    --bg2: #12151d;
-    --card: #161a23;
-    --line: #262b37;
+    --bg: #000000;
+    --bg2: #0a0a0a;
+    --card: #0f0f0f;
+    --line: #262626;
     --text: #f4f5f7;
-    --muted: #9aa1ad;
-    --sun: #ffb400;
-    --sun2: #ff7a00;
+    --muted: #a3a3a3;
+    --sun: #ffffff;
+    --sun2: #a3a3a3;
     --ink: #111;
     --error: #ff6b6b;
   }
@@ -31,6 +31,10 @@
 
   /* NAV */
   nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; }
+  .logos { display: flex; align-items: center; gap: 14px; }
+  .aveyo-logo { height: 26px; width: auto; filter: brightness(0) invert(1); display: block; }
+  .aveyo-fallback { font-weight: 900; letter-spacing: .2em; font-size: 18px; }
+  .divider { width: 1px; height: 22px; background: var(--line); }
   .brand { font-weight: 800; letter-spacing: .14em; text-transform: uppercase; font-size: 14px; }
   .brand span { color: var(--sun); }
   .nav-cta {
@@ -42,14 +46,14 @@
   .hero { position: relative; overflow: hidden; padding: 72px 0 88px; }
   .sun {
     position: absolute; right: -160px; top: -120px; width: 520px; height: 520px; border-radius: 50%;
-    background: radial-gradient(circle at 40% 40%, var(--sun) 0%, var(--sun2) 45%, rgba(255,122,0,0) 70%);
+    background: radial-gradient(circle at 40% 40%, rgba(255,255,255,.9) 0%, rgba(255,255,255,.25) 40%, rgba(255,255,255,0) 70%);
     opacity: .35; filter: blur(10px); pointer-events: none;
     animation: glow 8s ease-in-out infinite alternate;
   }
   @keyframes glow { from { transform: scale(1); opacity: .28; } to { transform: scale(1.08); opacity: .42; } }
   .eyebrow {
     display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
-    color: var(--sun); border: 1px solid rgba(255,180,0,.35); padding: 6px 12px; border-radius: 999px; margin-bottom: 20px;
+    color: var(--sun); border: 1px solid rgba(255,255,255,.35); padding: 6px 12px; border-radius: 999px; margin-bottom: 20px;
   }
   h1 { font-size: clamp(38px, 7vw, 68px); line-height: 1.02; margin: 0 0 20px; letter-spacing: -.02em; max-width: 760px; }
   h1 em {
@@ -60,7 +64,7 @@
   .lead { font-size: 19px; color: var(--muted); max-width: 600px; margin: 0 0 32px; }
   .btn {
     display: inline-block; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; font-size: 15px;
-    color: var(--ink); background: linear-gradient(90deg, var(--sun), var(--sun2));
+    color: var(--ink); background: #fff;
     padding: 16px 28px; border-radius: 10px; text-decoration: none; border: 0; cursor: pointer;
   }
 
@@ -78,7 +82,7 @@
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
   .card .icon {
     width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; margin-bottom: 14px;
-    background: rgba(255,180,0,.12); color: var(--sun); font-size: 20px;
+    background: rgba(255,255,255,.08); color: var(--sun); font-size: 20px;
   }
   .card h3 { margin: 0 0 8px; font-size: 18px; text-transform: uppercase; letter-spacing: .04em; }
   .card p { margin: 0; color: var(--muted); font-size: 15px; }
@@ -86,8 +90,8 @@
   /* QUOTE */
   .quote {
     margin-top: 80px; padding: 40px; border-radius: 16px;
-    background: linear-gradient(135deg, rgba(255,180,0,.14), rgba(255,122,0,.06));
-    border: 1px solid rgba(255,180,0,.25);
+    background: linear-gradient(135deg, rgba(255,255,255,.10), rgba(255,255,255,.02));
+    border: 1px solid rgba(255,255,255,.25);
   }
   .quote p { margin: 0; font-size: clamp(20px, 3vw, 28px); font-weight: 700; line-height: 1.3; }
   .quote small { display: block; margin-top: 12px; color: var(--muted); font-size: 14px; }
@@ -138,7 +142,11 @@
 
   <div class="wrap">
     <nav>
-      <div class="brand">Closers <span>Weekly</span></div>
+      <div class="logos">
+        <img class="aveyo-logo" src="https://www.aveyo.com/aveyo-logo.svg" alt="Aveyo" onerror="this.outerHTML='<span class=&quot;aveyo-fallback&quot;>AVEYO</span>'">
+        <div class="divider"></div>
+        <div class="brand">Closers <span>Weekly</span></div>
+      </div>
       <a href="#apply" class="nav-cta">Apply</a>
     </nav>
   </div>
