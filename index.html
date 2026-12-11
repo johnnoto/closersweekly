@@ -260,6 +260,7 @@
             <input type="hidden" name="_subject" value="New Closers Weekly Applicant">
             <input type="hidden" name="_template" value="table">
             <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_next" value="https://johnnoto.github.io/closersweekly/thanks.html">
             <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off">
 
             <div class="field">
@@ -318,36 +319,13 @@
 
   const form = document.getElementById('apply-form');
   const btn = document.getElementById('submit-btn');
-  const statusEl = document.getElementById('status');
-
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    if (form._honey.value) return;
-
+  form.addEventListener('submit', (e) => {
+    if (form._honey.value) { e.preventDefault(); return; }
     btn.disabled = true;
     btn.textContent = 'Sending...';
-    statusEl.textContent = '';
-    statusEl.className = 'status';
-
-    const data = Object.fromEntries(new FormData(form).entries());
-
-    try {
-      const res = await fetch('https://formsubmit.co/ajax/John.noto.logan@gmail.com', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(data)
-      });
-      const json = await res.json().catch(() => ({}));
-      if (!res.ok || String(json.success) === 'false') throw new Error(json.message || 'Send failed');
-      form.hidden = true;
-      document.getElementById('done').hidden = false;
-    } catch (err) {
-      statusEl.textContent = 'Something went wrong sending your info. Please try again, or email John.noto.logan@gmail.com directly.';
-      statusEl.className = 'status error';
-      btn.disabled = false;
-      btn.textContent = 'Submit Application';
-    }
   });
+  // Re-enable the button if the person comes back with the Back button
+  window.addEventListener('pageshow', () => { btn.disabled = false; btn.textContent = 'Submit Application'; });
 </script>
 </body>
 </html>
