@@ -315,8 +315,7 @@
 
   // ===== FORM SENDING =====
   // Paste the Web3Forms access key between the quotes to send automatically.
-  // If it's empty, or the service fails, the applicant's email app opens with everything filled in.
-  const WEB3FORMS_KEY = '';
+  const WEB3FORMS_KEY = 'a8a34a1b-acf1-454b-a4f7-67c0b3bb40ca';
   const TO_EMAIL = 'John.noto.logan@gmail.com';
 
   const form = document.getElementById('apply-form');
@@ -326,12 +325,11 @@
   function resetBtn() { btn.disabled = false; btn.textContent = 'Submit Application'; }
   window.addEventListener('pageshow', resetBtn);
 
-  function openEmailFallback(d) {
-    const subject = 'Aveyo Application — ' + d.name;
-    const body = 'Name: ' + d.name + '\nPhone: ' + d.phone + '\nEmail: ' + d.email + '\n\nResume:\n' + d.resume;
-    window.location.href = 'mailto:' + TO_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-    statusEl.className = 'status';
-    statusEl.innerHTML = 'Your email app just opened with everything filled in. <b>Tap Send</b> to finish your application.';
+  function showError(d) {
+    const subject = encodeURIComponent('Aveyo Application — ' + d.name);
+    const body = encodeURIComponent('Name: ' + d.name + '\nPhone: ' + d.phone + '\nEmail: ' + d.email + '\n\nResume:\n' + d.resume);
+    statusEl.className = 'status error';
+    statusEl.innerHTML = 'That didn\'t go through. Tap <b>Submit Application</b> to try again, or <a href="mailto:' + TO_EMAIL + '?subject=' + subject + '&body=' + body + '" style="color:inherit">send it by email</a>.';
     resetBtn();
   }
 
@@ -351,7 +349,6 @@
     btn.textContent = 'Sending...';
     statusEl.textContent = '';
 
-    if (!WEB3FORMS_KEY) { openEmailFallback(d); return; }
 
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), 15000);
@@ -374,7 +371,7 @@
       window.location.href = 'thanks.html';
     } catch (err) {
       clearTimeout(timer);
-      openEmailFallback(d);
+      showError(d);
     }
   });
 </script>
